@@ -229,7 +229,8 @@ header .btn{justify-self:end;padding:14px 22px;font-size:11px}
 .cgrid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:start}
 .contact h2{font-family:var(--serif);font-weight:400;font-size:clamp(55px,6.88vw,129px);line-height:.88;margin-top:26px}
 .contact .lead{margin-top:30px;font-size:16px;line-height:1.8;color:var(--mut);max-width:420px}
-.contact .mail{display:inline-block;margin-top:34px;font-family:var(--sans);font-style:normal;font-weight:500;font-size:20px;letter-spacing:.01em;color:var(--gold-d);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px}
+.contact .cinfo{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:34px}
+.contact .mail{display:inline-block;margin-top:0;font-family:var(--sans);font-style:normal;font-weight:500;font-size:20px;letter-spacing:.01em;color:var(--gold-d);text-decoration:none;border-bottom:1px solid var(--line2);padding-bottom:4px}
 .form .row2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .form label{display:block;font-size:10px;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-d);margin:30px 0 4px}
 .form .f{width:100%;padding:12px 0 14px;border:0;border-bottom:1px solid rgba(20,17,13,.2);background:transparent;font-family:var(--serif);font-size:24px;font-weight:400;transition:border-color .4s;border-radius:0}
@@ -436,7 +437,7 @@ footer .row nav{display:flex;gap:28px}
         <span class="eyebrow fade">Start a project</span>
         <h2><span class="ln"><span>Let's build</span></span><span class="ln" style="--d:1"><span><span class="it gold">yours.</span></span></span></h2>
         <p class="lead fade" style="--d:2">Tell us about your business and we'll make you a free, working preview. No pressure, no commitment until you love it.</p>
-        <a class="mail fade" style="--d:3" id="mailLink" href="#contact">email</a>
+        <div class="cinfo fade" style="--d:3"><a class="mail" id="mailLink" href="#contact">email</a><a class="mail" href="tel:+353834187078">+353 83 418 7078</a></div>
       </div>
       <div class="form rv fade" id="formWrap">
         <form id="form" novalidate>
@@ -663,68 +664,86 @@ const scrMat=s=>new T3.MeshBasicMaterial({map:s,toneMapped:false});
 function slab(w,h,r,depth,bev){const s=new T3.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);
   const g=new T3.ExtrudeGeometry(s,{depth,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:5,curveSegments:16});g.center();return g}
 
-/* ---- laptop ---- */
+/* ---- laptop: space-black aluminium notebook, thin bezels, notch, full keyboard ---- */
+const alu=new T3.MeshPhysicalMaterial({color:0x2c2d31,metalness:.85,roughness:.34,clearcoat:.25,clearcoatRoughness:.4});
+const aluEdge=new T3.MeshPhysicalMaterial({color:0x4a4b50,metalness:1,roughness:.18,clearcoat:.6});
+const ink=new T3.MeshPhysicalMaterial({color:0x050506,metalness:.1,roughness:.2,clearcoat:1,clearcoatRoughness:.05});
 const laptop=new T3.Group();
-const base=new T3.Mesh(slab(3.4,2.3,.14,.06,.022),champagne);base.rotation.x=-Math.PI/2;laptop.add(base);
-/* keyboard deck texture: real key layout, speaker grilles either side, trackpad outline */
-const deckC=document.createElement("canvas");deckC.width=2048;deckC.height=1386;(function(){const x=deckC.getContext("2d"),W=2048,H=1386;
+const LW=3.4,LD=2.4;
+const base=new T3.Mesh(slab(LW,LD,.16,.07,.02),alu);base.rotation.x=-Math.PI/2;laptop.add(base);
+/* deck texture: keyboard well, keys with legends, Touch ID, speaker grilles, big glass trackpad */
+const deckC=document.createElement("canvas");deckC.width=2048;deckC.height=1446;(function(){const x=deckC.getContext("2d"),W=2048,H=1446;
   x.clearRect(0,0,W,H);
-  // keyboard well
-  x.fillStyle="rgba(40,30,18,.55)";rr(x,214,70,1620,700,26);x.fill();
-  const rows=[[14,.62],[14,1],[14,1],[13,1],[12,1],[1,1]];let y=96;
-  const key=(X,Y,w,h,label)=>{const g=x.createLinearGradient(X,Y,X,Y+h);g.addColorStop(0,"#262019");g.addColorStop(1,"#120E0A");x.fillStyle=g;rr(x,X,Y,w,h,12);x.fill();
-    x.strokeStyle="rgba(255,240,210,.10)";x.lineWidth=2;rr(x,X+1,Y+1,w-2,h-2,11);x.stroke();
-    if(label){x.fillStyle="rgba(244,239,230,.55)";x.font="500 22px Arial";x.fillText(label,X+14,Y+32)}};
-  const labels=["esc","","","","","","","","","","","","",""];
-  const KW=104,G=12;
-  // function row
-  for(let i=0;i<14;i++)key(236+i*(KW+G)-(i>0?0:0),y,KW,58,i===0?"esc":"");y+=58+G;
-  // number + letter rows with varying first/last widths
-  const spec=[[1,12,1.6],[1.5,12,1.1],[1.8,11,1.75],[2.35,10,2.35]];
-  spec.forEach(([a,n,b])=>{let X=236;key(X,y,KW*a+G*(a-1),100);X+=KW*a+G*a;for(let i=0;i<n;i++){key(X,y,KW,100);X+=KW+G}key(X,y,1812-X,100);y+=100+G});
-  // bottom row with space bar + arrows
-  let X=236;[1,1,1.25,1.25].forEach(w=>{key(X,y,KW*w,100);X+=KW*w+G});key(X,y,KW*5.6,100);X+=KW*5.6+G;[1.25,1].forEach(w=>{key(X,y,KW*w,100);X+=KW*w+G});
-  key(X,y+52,KW,48);key(X+KW+G,y,KW,48);key(X+KW+G,y+52,KW,48);key(X+2*(KW+G),y+52,Math.min(KW,1812-(X+2*(KW+G))),48);
   // speaker grilles
-  x.fillStyle="rgba(50,36,20,.55)";for(let gx=0;gx<6;gx++)for(let gy=0;gy<40;gy++){x.beginPath();x.arc(80+gx*18,100+gy*17,4,0,7);x.fill();x.beginPath();x.arc(W-170+gx*18,100+gy*17,4,0,7);x.fill()}
+  x.fillStyle="rgba(0,0,0,.55)";for(let gx=0;gx<7;gx++)for(let gy=0;gy<44;gy++){x.beginPath();x.arc(70+gx*17,86+gy*15,3.6,0,7);x.fill();x.beginPath();x.arc(W-172+gx*17,86+gy*15,3.6,0,7);x.fill()}
+  // keyboard well
+  x.fillStyle="#141416";rr(x,236,60,1576,700,22);x.fill();
+  const key=(X,Y,w,h,t,sz)=>{const g=x.createLinearGradient(X,Y,X,Y+h);g.addColorStop(0,"#1c1c1f");g.addColorStop(1,"#0b0b0c");x.fillStyle=g;rr(x,X,Y,w,h,10);x.fill();
+    x.strokeStyle="rgba(255,255,255,.07)";x.lineWidth=2;rr(x,X+1,Y+1,w-2,h-2,9);x.stroke();
+    if(t){x.fillStyle="rgba(235,235,240,.78)";x.font=`500 ${sz||24}px Helvetica, Arial`;x.textAlign="center";x.fillText(t,X+w/2,Y+h/2+(sz||24)*.36);x.textAlign="left"}};
+  const KW=100,G=11,X0=258;let y=78;
+  // function row (half height) with Touch ID at the end
+  const fr=["esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12"];let X=X0;
+  fr.forEach((t,i)=>{const w=i===0?KW*1.4:KW*.97;key(X,y,w,56,t,16);X+=w+G});
+  x.fillStyle="#0a0a0b";rr(x,X,y,1790-X,56,10);x.fill();x.strokeStyle="rgba(200,200,210,.35)";x.lineWidth=3;x.beginPath();x.arc(X+(1790-X)/2,y+28,17,0,7);x.stroke();
+  y+=56+G;
+  const rowsT=[["`","1","2","3","4","5","6","7","8","9","0","-","="],["Q","W","E","R","T","Y","U","I","O","P","[","]","\\"],["A","S","D","F","G","H","J","K","L",";","'"],["Z","X","C","V","B","N","M",",",".","/"]];
+  const lead=[[1,"",0],[1.5,"tab",15],[1.8,"caps",15],[2.35,"shift",15]],tail=[[1.55,"delete",15],[1,"",0],[1.8,"return",15],[2.35,"shift",15]];
+  rowsT.forEach((r,ri)=>{let X=X0;const L=lead[ri];
+    if(ri===0){key(X,y,KW,96,"`");X+=KW+G;r=r.slice(1)}else{key(X,y,KW*L[0]+G*(L[0]-1),96,L[1],L[2]);X+=KW*L[0]+G*L[0]}
+    r.forEach(t=>{key(X,y,KW,96,t);X+=KW+G});
+    const tw=1790-X;key(X,y,tw,96,tail[ri][1],tail[ri][2]);y+=96+G});
+  // bottom row
+  X=X0;[["fn",1],["control",1],["option",1],["command",1.3]].forEach(([t,w])=>{key(X,y,KW*w,96,t,14);X+=KW*w+G});
+  key(X,y,KW*5.25,96,"");X+=KW*5.25+G;[["command",1.3],["option",1]].forEach(([t,w])=>{key(X,y,KW*w,96,t,14);X+=KW*w+G});
+  const aw=(1790-X-2*G)/3;key(X,y+50,aw,46,"◀",14);key(X+aw+G,y,aw,44,"▲",14);key(X+aw+G,y+50,aw,46,"▼",14);key(X+2*(aw+G),y+50,aw,46,"▶",14);
   // trackpad
-  const tg=x.createLinearGradient(0,860,0,1260);tg.addColorStop(0,"rgba(255,248,230,.22)");tg.addColorStop(1,"rgba(120,90,50,.18)");x.fillStyle=tg;rr(x,694,850,660,410,28);x.fill();
-  x.strokeStyle="rgba(110,80,40,.5)";x.lineWidth=3;rr(x,694,850,660,410,28);x.stroke();
-  // front thumb notch
-  x.fillStyle="rgba(80,58,30,.45)";x.beginPath();x.ellipse(W/2,H-6,120,22,0,Math.PI,0);x.fill()})();
+  const tg=x.createLinearGradient(0,830,0,1400);tg.addColorStop(0,"rgba(255,255,255,.07)");tg.addColorStop(1,"rgba(0,0,0,.12)");x.fillStyle=tg;rr(x,520,826,1008,580,26);x.fill();
+  x.strokeStyle="rgba(0,0,0,.45)";x.lineWidth=3;rr(x,520,826,1008,580,26);x.stroke();
+  x.strokeStyle="rgba(255,255,255,.08)";x.lineWidth=2;rr(x,523,829,1002,574,24);x.stroke();
+  // front notch
+  x.fillStyle="rgba(0,0,0,.35)";x.beginPath();x.ellipse(W/2,H-4,110,18,0,Math.PI,0);x.fill()})();
 const deckT=new T3.CanvasTexture(deckC);if("colorSpace" in deckT)deckT.colorSpace=T3.SRGBColorSpace;else deckT.encoding=T3.sRGBEncoding;deckT.anisotropy=R.capabilities.getMaxAnisotropy();
-const kb=new T3.Mesh(new T3.PlaneGeometry(3.3,2.23),new T3.MeshStandardMaterial({map:deckT,transparent:true,metalness:.35,roughness:.55}));kb.rotation.x=-Math.PI/2;kb.position.set(0,.0565,0);laptop.add(kb);
-/* rubber feet + dark bottom seam */
-[[-1.45,-.95],[1.45,-.95],[-1.45,.95],[1.45,.95]].forEach(([fx,fz])=>{const f=new T3.Mesh(new T3.CylinderGeometry(.09,.09,.02,24),black);f.position.set(fx,-.04,fz);laptop.add(f)});
-const seam=new T3.Mesh(slab(3.36,2.26,.13,.006,.002),new T3.MeshStandardMaterial({color:0x2a2116,roughness:.8}));seam.rotation.x=-Math.PI/2;seam.position.y=-.028;laptop.add(seam);
-const lipF=new T3.Mesh(new T3.BoxGeometry(3.36,.012,.012),goldEdge);lipF.position.set(0,.05,1.13);laptop.add(lipF);
-const hinge=new T3.Group();hinge.position.set(0,.05,-1.12);laptop.add(hinge);
+const kb=new T3.Mesh(new T3.PlaneGeometry(3.3,2.33),new T3.MeshStandardMaterial({map:deckT,transparent:true,metalness:.3,roughness:.5}));kb.rotation.x=-Math.PI/2;kb.position.set(0,.0565,0);laptop.add(kb);
+/* side ports (left: MagSafe + 2 USB-C + jack, right: HDMI + USB-C + SD) */
+const portM=new T3.MeshBasicMaterial({color:0x08080a});
+[[-.75,.18],[-.48,.11],[-.32,.11],[.62,.05]].forEach(([pz,pw])=>{const pt=new T3.Mesh(new T3.PlaneGeometry(pw,.022),portM);pt.rotation.y=-Math.PI/2;pt.position.set(-LW/2-.001,.0,pz);laptop.add(pt)});
+[[-.6,.16],[-.35,.11],[.45,.2]].forEach(([pz,pw])=>{const pt=new T3.Mesh(new T3.PlaneGeometry(pw,.022),portM);pt.rotation.y=Math.PI/2;pt.position.set(LW/2+.001,.0,pz);laptop.add(pt)});
+[[-1.45,-1],[1.45,-1],[-1.45,1],[1.45,1]].forEach(([fx,fz])=>{const f=new T3.Mesh(new T3.CylinderGeometry(.1,.1,.02,28),ink);f.position.set(fx,-.045,fz);laptop.add(f)});
+/* lid */
+const hinge=new T3.Group();hinge.position.set(0,.055,-LD/2+.04);laptop.add(hinge);
 const lid=new T3.Group();hinge.add(lid);
-const lidBody=new T3.Mesh(slab(3.4,2.2,.12,.045,.018),champagne);lidBody.position.set(0,1.1,-.02);lid.add(lidBody);
-const bezel=new T3.Mesh(slab(3.32,2.12,.1,.002,.001),black);bezel.position.set(0,1.1,.023);lid.add(bezel);
+const lidBody=new T3.Mesh(slab(LW,LD-.06,.16,.04,.014),alu);lidBody.position.set(0,(LD-.06)/2,-.02);lid.add(lidBody);
+const bezel=new T3.Mesh(slab(LW-.04,LD-.1,.14,.002,.001),ink);bezel.position.set(0,(LD-.06)/2,.021);lid.add(bezel);
+const SW=3.24,SH=2.025,SY=(LD-.06)/2-.04;
+const screen=new T3.Mesh(new T3.PlaneGeometry(SW,SH),scrMat(dTex));screen.position.set(0,SY,.0235);lid.add(screen);
+const glow=new T3.Mesh(new T3.PlaneGeometry(SW,SH),new T3.MeshBasicMaterial({color:0x000000,transparent:true,opacity:1,toneMapped:false}));glow.position.set(0,SY,.024);lid.add(glow);
 /* camera notch + lens */
-const notch=new T3.Mesh(slab(.42,.08,.03,.002,.001),new T3.MeshBasicMaterial({color:0x050404}));notch.position.set(0,2.115,.0285);lid.add(notch);
-const lens=new T3.Mesh(new T3.CircleGeometry(.014,20),new T3.MeshPhysicalMaterial({color:0x1a2a3a,metalness:.2,roughness:.05,clearcoat:1}));lens.position.set(0,2.12,.0295);lid.add(lens);
-const screen=new T3.Mesh(new T3.PlaneGeometry(3.12,1.95),scrMat(dTex));screen.position.set(0,1.12,.027);lid.add(screen);
-const glow=new T3.Mesh(new T3.PlaneGeometry(3.12,1.95),new T3.MeshBasicMaterial({color:0x000000,transparent:true,opacity:1,toneMapped:false}));glow.position.set(0,1.12,.028);lid.add(glow);
-/* glass reflection over both screens */
-const glassC=document.createElement("canvas");glassC.width=512;glassC.height=512;(function(){const x=glassC.getContext("2d");const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.38,"rgba(255,255,255,0)");g.addColorStop(.46,"rgba(255,255,255,.16)");g.addColorStop(.56,"rgba(255,255,255,.04)");g.addColorStop(.62,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,512,512)})();
-const glassT=new T3.CanvasTexture(glassC);const glassM=new T3.MeshBasicMaterial({map:glassT,transparent:true,depthWrite:false,toneMapped:false});
-const glass=new T3.Mesh(new T3.PlaneGeometry(3.3,2.1),glassM);glass.position.set(0,1.1,.03);lid.add(glass);
-laptop.add(new T3.Mesh(new T3.CylinderGeometry(.04,.04,2.7,32),new T3.MeshPhysicalMaterial({color:0x1d1710,metalness:.6,roughness:.35})).translateY(.06).translateZ(-1.12).rotateZ(Math.PI/2));
-[-1.38,1.38].forEach(hx=>{const c=new T3.Mesh(new T3.CylinderGeometry(.045,.045,.12,32),goldEdge);c.rotation.z=Math.PI/2;c.position.set(hx,.06,-1.12);laptop.add(c)});
+const notch=new T3.Mesh(slab(.4,.085,.035,.001,.0005),new T3.MeshBasicMaterial({color:0x020202}));notch.position.set(0,SY+SH/2-.03,.0248);lid.add(notch);
+const lens=new T3.Mesh(new T3.CircleGeometry(.013,24),new T3.MeshPhysicalMaterial({color:0x10202e,metalness:.3,roughness:.05,clearcoat:1}));lens.position.set(0,SY+SH/2-.03,.0252);lid.add(lens);
+/* glass reflection */
+const glassC=document.createElement("canvas");glassC.width=512;glassC.height=512;(function(){const x=glassC.getContext("2d");const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.4,"rgba(255,255,255,0)");g.addColorStop(.47,"rgba(255,255,255,.13)");g.addColorStop(.56,"rgba(255,255,255,.03)");g.addColorStop(.62,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,512,512)})();
+const glassM=new T3.MeshBasicMaterial({map:new T3.CanvasTexture(glassC),transparent:true,depthWrite:false,toneMapped:false});
+const glass=new T3.Mesh(new T3.PlaneGeometry(LW-.06,LD-.12),glassM);glass.position.set(0,(LD-.06)/2,.026);lid.add(glass);
+/* display hinge bar */
+const hb=new T3.Mesh(new T3.BoxGeometry(LW-.5,.07,.07),new T3.MeshPhysicalMaterial({color:0x111113,metalness:.6,roughness:.3}));hb.position.set(0,.06,-LD/2+.05);laptop.add(hb);
 
-/* ---- phone ---- */
+/* ---- phone: titanium frame, flat edges, Dynamic-Island style cutout, triple camera ---- */
+const ti=new T3.MeshPhysicalMaterial({color:0xcdb796,metalness:1,roughness:.24,clearcoat:.5,clearcoatRoughness:.25});
 const phone=new T3.Group();
-phone.add(new T3.Mesh(slab(.98,2.02,.16,.06,.025),goldEdge));
-const pFace=new T3.Mesh(slab(.9,1.94,.13,.004,.002),black);pFace.position.z=.062;phone.add(pFace);
-const pScreen=new T3.Mesh(new T3.PlaneGeometry(.84,1.76),scrMat(pTex));pScreen.position.z=.068;phone.add(pScreen);
-const pGlass=new T3.Mesh(new T3.PlaneGeometry(.88,1.9),glassM);pGlass.position.z=.071;phone.add(pGlass);
-/* side buttons: action + volume on the left, power on the right */
-const btnM=goldEdge;[[-.495,.62,.1],[-.495,.4,.2],[-.495,.14,.2],[.495,.36,.3]].forEach(([bx,by,bh])=>{const b=new T3.Mesh(new T3.BoxGeometry(.022,bh,.05),btnM);b.position.set(bx,by,0);phone.add(b)});
-/* camera bump on the back */
-const bump=new T3.Mesh(slab(.38,.38,.09,.03,.012),goldEdge);bump.position.set(-.22,.7,-.075);phone.add(bump);
-[[-.3,.78],[-.14,.62],[-.3,.62]].forEach(([cx,cy])=>{const l=new T3.Mesh(new T3.CylinderGeometry(.055,.055,.03,28),new T3.MeshPhysicalMaterial({color:0x0b0b0e,metalness:.5,roughness:.1,clearcoat:1}));l.rotation.x=Math.PI/2;l.position.set(cx,cy,-.1);phone.add(l)});
+phone.add(new T3.Mesh(slab(.98,2.04,.17,.07,.012),ti));
+const back=new T3.Mesh(slab(.95,2.01,.16,.002,.001),new T3.MeshPhysicalMaterial({color:0xd9c7a8,metalness:.2,roughness:.55}));back.position.z=-.047;back.rotation.y=Math.PI;phone.add(back);
+const pFace=new T3.Mesh(slab(.95,2.01,.155,.004,.002),ink);pFace.position.z=.047;phone.add(pFace);
+const pScreen=new T3.Mesh(new T3.PlaneGeometry(.885,1.93),scrMat(pTex));pScreen.position.z=.0525;phone.add(pScreen);
+const pGlass=new T3.Mesh(new T3.PlaneGeometry(.93,1.99),glassM);pGlass.position.z=.054;phone.add(pGlass);
+/* buttons: action + volume left, side + camera control right */
+[[-.497,.6,.09],[-.497,.4,.17],[-.497,.18,.17],[.497,.36,.27],[.497,-.22,.14]].forEach(([bx,by,bh])=>{const b=new T3.Mesh(new T3.BoxGeometry(.016,bh,.045),ti);b.position.set(bx,by,0);phone.add(b)});
+/* camera plateau + three lenses + flash */
+const plate=new T3.Mesh(slab(.42,.42,.11,.025,.01),new T3.MeshPhysicalMaterial({color:0xd4c19f,metalness:.3,roughness:.4,clearcoat:.6}));plate.position.set(-.23,.73,-.06);plate.rotation.y=Math.PI;phone.add(plate);
+const lensM=new T3.MeshPhysicalMaterial({color:0x08090c,metalness:.6,roughness:.08,clearcoat:1});
+[[-.32,.83],[-.32,.63],[-.15,.73]].forEach(([cx,cy])=>{const ring=new T3.Mesh(new T3.CylinderGeometry(.075,.075,.04,32),ti);ring.rotation.x=Math.PI/2;ring.position.set(cx,cy,-.095);phone.add(ring);
+  const l=new T3.Mesh(new T3.CylinderGeometry(.058,.058,.045,32),lensM);l.rotation.x=Math.PI/2;l.position.set(cx,cy,-.1);phone.add(l)});
+const flash=new T3.Mesh(new T3.CylinderGeometry(.025,.025,.02,20),new T3.MeshStandardMaterial({color:0xfff6e0,emissive:0x332a18}));flash.rotation.x=Math.PI/2;flash.position.set(-.13,.85,-.075);phone.add(flash);
 
 /* ---- soft contact shadow ---- */
 const sc=document.createElement("canvas");sc.width=sc.height=256;const sx2=sc.getContext("2d");const sg=sx2.createRadialGradient(128,128,10,128,128,128);sg.addColorStop(0,"rgba(0,0,0,.7)");sg.addColorStop(1,"rgba(0,0,0,0)");sx2.fillStyle=sg;sx2.fillRect(0,0,256,256);
@@ -758,7 +777,7 @@ const clock=new T3.Clock();let introT=-1;const ease=t=>1-Math.pow(1-clamp(t),3),
   const dx=dScr.getContext("2d");dx.drawImage(dLong,0,sp*(dLong.height-dScr.height),1024,640,0,0,1024,640);dTex.needsUpdate=true;
   const px=pScr.getContext("2d");px.fillStyle="#000";px.fillRect(0,0,430,900);px.save();rr(px,0,0,430,900,52);px.clip();
   px.drawImage(pLong,0,((1-Math.cos(t*.22+1))/2)*(pLong.height-pScr.height),430,900,0,0,430,900);px.restore();
-  px.fillStyle="#000";rr(px,160,20,110,32,16);px.fill();
+  px.fillStyle="#000";rr(px,158,18,114,34,17);px.fill();px.fillStyle="#0d1622";px.beginPath();px.arc(252,35,6,0,7);px.fill();
   px.fillStyle="#F4EFE6";px.font="600 20px -apple-system,Arial";px.fillText("9:41",46,44);
   px.fillRect(330,30,4,10);px.fillRect(336,27,4,13);px.fillRect(342,24,4,16);px.fillRect(348,21,4,19);
   px.strokeStyle="#F4EFE6";px.lineWidth=2;rr(px,360,23,32,16,4);px.stroke();px.fillRect(363,26,22,10);px.fillRect(393,28,3,6);
