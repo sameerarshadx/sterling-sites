@@ -600,53 +600,83 @@ function rr(x,X,Y,w,h,r){x.beginPath();x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);
 function grad(x,X,Y,w,h,a,b){const g=x.createLinearGradient(X,Y,X+w,Y+h);g.addColorStop(0,a);g.addColorStop(1,b);return g}
 
 /* ---- the website shown on the screens: one long page, scrolled live ---- */
+/* the screens show the Sterling Sites website itself, in its cream & gold look */
+const CR="#F5EDDF",CR2="#EEE3D0",INK="#14110D",MUT="#6A6156",GD="#A8823F",GL="#D8B46A";
+function goldBtn(x,X,Y,w,h,t,fs){const g=x.createLinearGradient(X,Y,X+w,Y);g.addColorStop(0,"#F3E2B5");g.addColorStop(.5,"#D8B46A");g.addColorStop(1,"#B8914B");x.fillStyle=g;rr(x,X,Y,w,h,h/2);x.fill();x.fillStyle=INK;x.font=`600 ${fs}px ${SAN}`;const tw=x.measureText(t).width;x.fillText(t,X+(w-tw)/2,Y+h/2+fs*.36)}
+function eyebrow(x,t,X,Y,fs,center,W){x.font=`600 ${fs}px ${SAN}`;x.fillStyle=GD;const sp=t.split("").join(String.fromCharCode(8202));const tw=x.measureText(sp).width;const sx=center?(W-tw)/2:X;x.fillText(sp,sx,Y);x.fillStyle="rgba(168,130,63,.5)";x.fillRect(sx-46,Y-fs*.35,32,1.5);if(center)x.fillRect(sx+tw+14,Y-fs*.35,32,1.5)}
+function cText(x,t,W,Y){const tw=x.measureText(t).width;x.fillText(t,(W-tw)/2,Y);return tw}
 function drawDesktopPage(c){const x=c.getContext("2d"),W=c.width;
-  x.fillStyle="#0E0C0A";x.fillRect(0,0,W,c.height);
+  x.fillStyle=CR;x.fillRect(0,0,W,c.height);
+  const hg=x.createRadialGradient(W/2,520,10,W/2,520,420);hg.addColorStop(0,"rgba(216,180,106,.28)");hg.addColorStop(1,"rgba(216,180,106,0)");x.fillStyle=hg;x.fillRect(0,0,W,900);
   // nav
-  x.fillStyle="#F4EFE6";x.font=`400 30px ${SER}`;x.fillText("Your",56,62);x.fillStyle="#D8B46A";x.font=`italic 400 30px ${SER}`;x.fillText("Business",118,62);
-  x.fillStyle="rgba(244,239,230,.6)";x.font=`500 13px ${SAN}`;["SERVICES","GALLERY","VISIT","CONTACT"].forEach((t,i)=>x.fillText(t,520+i*104,58));
+  x.fillStyle=INK;x.font=`400 26px ${SER}`;x.fillText("Sterling",48,58);x.fillStyle=GD;x.font=`italic 400 26px ${SER}`;x.fillText("Sites",150,58);
+  x.fillStyle=MUT;x.font=`600 11px ${SAN}`;["STUDIO","SERVICES","PROCESS","FAQ"].forEach((t,i)=>x.fillText(t,380+i*92,54));
+  goldBtn(x,816,30,160,40,"FREE PREVIEW  →",11);
   // hero
-  x.fillStyle="#F4EFE6";x.font=`400 92px ${SER}`;x.fillText("Beautifully",56,250);x.font=`italic 400 92px ${SER}`;x.fillStyle="#D8B46A";x.fillText("online.",56,338);
-  x.fillStyle="rgba(244,239,230,.6)";x.font=`400 17px ${SAN}`;x.fillText("Crafted to bring you customers, day and night.",58,392);
-  x.fillStyle=grad(x,56,430,210,56,"#F3E2B5","#B8914B");rr(x,56,430,210,56,28);x.fill();x.fillStyle="#0E0C0A";x.font=`600 14px ${SAN}`;x.fillText("BOOK NOW  →",100,464);
-  x.fillStyle=grad(x,600,110,380,440,"#C9A97E","#3E2E18");rr(x,600,110,380,440,190);x.fill();
-  x.strokeStyle="rgba(240,215,160,.5)";x.lineWidth=1.5;rr(x,620,130,340,400,170);x.stroke();
+  eyebrow(x,"WEB DESIGN STUDIO · WORLDWIDE",0,160,12,true,W);
+  x.fillStyle=INK;x.font=`400 84px ${SER}`;cText(x,"Websites with a",W,268);
+  x.font=`italic 400 84px ${SER}`;const w1=x.measureText("sterling ").width;x.font=`400 84px ${SER}`;const w2=x.measureText("finish.").width;const sx=(W-w1-w2)/2;
+  x.font=`italic 400 84px ${SER}`;x.fillStyle=GD;x.fillText("sterling",sx,358);x.font=`400 84px ${SER}`;x.fillStyle=INK;x.fillText("finish.",sx+w1,358);
+  x.fillStyle=MUT;x.font=`400 17px ${SAN}`;cText(x,"Luxurious 3D websites and apps, AI that talks to your customers,",W,420);cText(x,"and social media marketing. See a working preview first.",W,446);
+  goldBtn(x,382,480,260,54,"GET A FREE PREVIEW  →",13);
+  // studio
+  x.fillStyle=CR2;x.fillRect(0,620,W,500);
+  eyebrow(x,"THE STUDIO",96,690,11,false);
+  x.fillStyle=INK;x.font=`400 30px ${SER}`;["Your business deserves a","website as good as the","work you do. Designed","from scratch, brought to","life with motion and 3D."].forEach((l,i)=>x.fillText(l,96,746+i*40));
+  x.fillStyle=GD;x.font=`400 34px ${SER}`;
+  [["0","TEMPLATES"],["<24h","FREE PREVIEW"],["8","SERVICES"],["1:1","FOUNDERS"]].forEach(([n,l],i)=>{const X=560+(i%2)*200,Y=680+Math.floor(i/2)*200;
+    x.fillStyle="#FCF8F0";rr(x,X,Y,184,184,16);x.fill();x.strokeStyle="rgba(168,130,63,.35)";x.lineWidth=1.5;rr(x,X,Y,184,184,16);x.stroke();
+    x.fillStyle=GD;x.font=`500 52px ${SER}`;x.fillText(n,X+20,Y+76);x.font=`600 10px ${SAN}`;x.fillText(l,X+20,Y+156)});
   // services
-  x.fillStyle="#F4EFE6";x.font=`400 54px ${SER}`;x.fillText("Signature services",56,700);
-  ["Consultation","Bespoke work","Aftercare"].forEach((t,i)=>{const X=56+i*312;x.strokeStyle="rgba(216,180,106,.3)";x.lineWidth=1.5;rr(x,X,740,288,250,8);x.stroke();
-    x.fillStyle="#D8B46A";x.font=`italic 400 26px ${SER}`;x.fillText(["I.","II.","III."][i],X+28,790);x.fillStyle="#F4EFE6";x.font=`400 34px ${SER}`;x.fillText(t,X+28,920);
-    x.fillStyle="rgba(244,239,230,.5)";x.font=`400 14px ${SAN}`;x.fillText("Tailored to you",X+28,955)});
-  // gallery
-  x.fillStyle="#F4EFE6";x.font=`400 54px ${SER}`;x.fillText("The gallery",56,1110);
-  [["#D9BE8E","#5A4223"],["#2B241C","#8C7356"],["#C9A97E","#1E1812"],["#EFDCAA","#7E5A26"]].forEach((g,i)=>{x.fillStyle=grad(x,56+i*232,1150,212,300,g[0],g[1]);rr(x,56+i*232,1150,212,300,6);x.fill()});
-  // visit us: opening hours + map
-  x.fillStyle="#F4EFE6";x.font=`400 54px ${SER}`;x.fillText("Visit",56,1560);x.fillStyle="#D8B46A";x.font=`italic 400 54px ${SER}`;x.fillText("us",180,1560);
-  [["Mon – Fri","9:00 – 18:00"],["Saturday","10:00 – 16:00"],["Sunday","Closed"]].forEach((r,i)=>{const Y=1625+i*44;x.fillStyle="rgba(244,239,230,.75)";x.font=`400 18px ${SAN}`;x.fillText(r[0],58,Y);x.fillStyle=i===2?"rgba(244,239,230,.4)":"#EFDCAA";x.fillText(r[1],300,Y);x.fillStyle="rgba(216,180,106,.18)";x.fillRect(58,Y+16,380,1)});
-  x.fillStyle="#1A1612";rr(x,520,1490,464,270,10);x.fill();x.save();rr(x,520,1490,464,270,10);x.clip();
-  x.strokeStyle="rgba(216,180,106,.14)";x.lineWidth=2;for(let i=0;i<9;i++){x.beginPath();x.moveTo(520+i*62,1490);x.lineTo(470+i*62,1760);x.stroke()}for(let i=0;i<5;i++){x.beginPath();x.moveTo(520,1520+i*60);x.lineTo(984,1500+i*64);x.stroke()}
-  x.strokeStyle="rgba(216,180,106,.35)";x.lineWidth=7;x.beginPath();x.moveTo(520,1700);x.quadraticCurveTo(720,1610,984,1650);x.stroke();x.restore();
-  x.fillStyle="#D8B46A";x.beginPath();x.arc(752,1600,18,Math.PI,0);x.lineTo(752,1640);x.closePath();x.fill();x.fillStyle="#1A1612";x.beginPath();x.arc(752,1600,7,0,7);x.fill();
-  // booking
-  x.fillStyle="#F4EFE6";rr(x,40,1820,944,300,10);x.fill();
-  x.fillStyle="#14110D";x.font=`400 50px ${SER}`;x.fillText("Reserve your time",86,1905);
-  for(let i=0;i<7;i++){const X=86+i*80,on=i===3;x.fillStyle=on?"#D8B46A":"rgba(20,17,13,.07)";rr(x,X,1950,64,80,10);x.fill();x.fillStyle=on?"#14110D":"#6A6156";x.font=`500 13px ${SAN}`;x.fillText(["MON","TUE","WED","THU","FRI","SAT","SUN"][i],X+15,1980);x.font=`500 22px ${SAN}`;x.fillText(String(12+i),X+19,2012)}
-  x.fillStyle="#14110D";rr(x,700,1960,240,60,30);x.fill();x.fillStyle="#F4EFE6";x.font=`600 14px ${SAN}`;x.fillText("CONFIRM  →",770,1996);
-  // footer
-  x.fillStyle="#F4EFE6";x.font=`400 72px ${SER}`;x.fillText("Your",56,2290);x.fillStyle="#D8B46A";x.font=`italic 400 72px ${SER}`;x.fillText("Business",210,2290);
-  x.fillStyle="rgba(244,239,230,.45)";x.font=`500 13px ${SAN}`;x.fillText("OPEN TODAY 9:00 – 18:00 · MAIN STREET",58,2340)}
+  eyebrow(x,"SERVICES",96,1200,11,false);
+  x.fillStyle=INK;x.font=`400 48px ${SER}`;x.fillText("Everything your business",96,1262);x.fillStyle=GD;x.font=`italic 400 48px ${SER}`;x.fillText("needs.",96,1316);
+  const sv=[["I.","Custom website design","Looks like nobody else's"],["II.","3D & motion","Makes people stop scrolling"],["III.","Talking websites","AI that answers calls 24/7"],["IV.","Business apps","Your brand on their phones"],
+    ["V.","Enquiries & contact","Every lead to your inbox"],["VI.","Google-ready","Found when people search"],["VII.","Social media","Seen every single week"],["VIII.","Hosting & care","Fast, secure, looked after"]];
+  sv.forEach(([n,t,d],i)=>{const X=96+(i%2)*424,Y=1370+Math.floor(i/2)*96;x.fillStyle="rgba(168,130,63,.25)";x.fillRect(X,Y,400,1.5);
+    x.fillStyle=GD;x.font=`italic 400 18px ${SER}`;x.fillText(n,X,Y+38);x.fillStyle=INK;x.font=`400 24px ${SER}`;x.fillText(t,X+58,Y+40);x.fillStyle=MUT;x.font=`400 13px ${SAN}`;x.fillText(d,X+58,Y+64)});
+  // zero risk
+  x.fillStyle=CR2;x.fillRect(0,1790,W,420);
+  eyebrow(x,"ZERO RISK, ALL REWARD",96,1856,11,false);
+  x.fillStyle=INK;x.font=`400 46px ${SER}`;x.fillText("Your website,",96,1916);x.fillStyle=GD;x.font=`italic 400 46px ${SER}`;x.fillText("before",96,1972);x.fillStyle=INK;x.font=`400 46px ${SER}`;x.fillText("you commit.",236,1972);
+  ["A real, working website","Ready in under 24 hours","Love it? It goes live","Not for you? Walk away"].forEach((t,i)=>{const Y=2020+i*42;x.fillStyle=GD;x.font=`italic 500 16px ${SER}`;x.fillText("0"+(i+1),96,Y);x.fillStyle=INK;x.font=`500 18px ${SER}`;x.fillText(t,140,Y)});
+  const cg=x.createRadialGradient(735,1960,10,770,2000,140);cg.addColorStop(0,"#FFF6DA");cg.addColorStop(.35,"#F0D08A");cg.addColorStop(.75,"#C99A4A");cg.addColorStop(1,"#8A6526");x.fillStyle=cg;x.beginPath();x.arc(770,2000,130,0,7);x.fill();
+  x.strokeStyle="rgba(110,75,25,.45)";x.lineWidth=2;x.beginPath();x.arc(770,2000,112,0,7);x.stroke();
+  x.fillStyle="#6B4A16";x.font=`600 11px ${SAN}`;cText2(x,"YOUR PREVIEW",770,1966);x.font=`italic 400 56px ${SER}`;cText2(x,"Free",770,2022);x.font=`600 10px ${SAN}`;cText2(x,"STERLING SITES",770,2050);
+  // contact
+  eyebrow(x,"START A PROJECT",96,2270,11,false);
+  x.fillStyle=INK;x.font=`400 52px ${SER}`;x.fillText("Let's build",96,2336);x.fillStyle=GD;x.font=`italic 400 52px ${SER}`;x.fillText("yours.",380,2336);
+  x.fillStyle=GD;x.font=`500 15px ${SAN}`;x.fillText("sterlingsitessupport@gmail.com",96,2380);x.fillText("+353 83 418 7078",380,2380);
+  goldBtn(x,700,2300,240,52,"SEND MY REQUEST  →",12)}
+function cText2(x,t,cx,Y){const tw=x.measureText(t).width;x.fillText(t,cx-tw/2,Y)}
 function drawPhonePage(c){const x=c.getContext("2d"),W=c.width;
-  x.fillStyle="#0E0C0A";x.fillRect(0,0,W,c.height);
-  x.fillStyle="#F4EFE6";x.font=`400 30px ${SER}`;x.fillText("Your",36,96);x.fillStyle="#D8B46A";x.font=`italic 400 30px ${SER}`;x.fillText("Business",98,96);
-  x.fillStyle="rgba(244,239,230,.7)";x.fillRect(W-74,78,38,2);x.fillRect(W-74,90,38,2);
-  x.fillStyle=grad(x,36,140,W-72,360,"#C9A97E","#3E2E18");rr(x,36,140,W-72,360,160);x.fill();
-  x.fillStyle="#F4EFE6";x.font=`400 66px ${SER}`;x.fillText("Beautifully",36,590);x.fillStyle="#D8B46A";x.font=`italic 400 66px ${SER}`;x.fillText("online.",36,656);
-  x.fillStyle=grad(x,36,700,W-72,64,"#F3E2B5","#B8914B");rr(x,36,700,W-72,64,32);x.fill();x.fillStyle="#0E0C0A";x.font=`600 15px ${SAN}`;x.fillText("BOOK NOW  →",W/2-56,739);
-  ["Consultation","Bespoke work","Aftercare"].forEach((t,i)=>{const Y=830+i*150;x.strokeStyle="rgba(216,180,106,.3)";x.lineWidth=1.5;rr(x,36,Y,W-72,128,8);x.stroke();
-    x.fillStyle="#D8B46A";x.font=`italic 400 22px ${SER}`;x.fillText(["I.","II.","III."][i],60,Y+44);x.fillStyle="#F4EFE6";x.font=`400 32px ${SER}`;x.fillText(t,60,Y+94)});
-  x.fillStyle="#D8B46A";x.beginPath();x.arc(46,1330,7,0,7);x.fill();x.fillStyle="rgba(244,239,230,.75)";x.font=`500 16px ${SAN}`;x.fillText("Open today · 9:00 – 18:00",64,1336);
-  [["CALL",36],["DIRECTIONS",36+(W-84)/2+12]].forEach(b=>{x.strokeStyle="rgba(216,180,106,.6)";x.lineWidth=1.5;rr(x,b[1],1375,(W-84)/2,58,29);x.stroke();x.fillStyle="#EFDCAA";x.font=`600 14px ${SAN}`;const w=x.measureText(b[0]).width;x.fillText(b[0],b[1]+((W-84)/2-w)/2,1409)});
-  [["#D9BE8E","#5A4223"],["#2B241C","#8C7356"],["#C9A97E","#1E1812"],["#EFDCAA","#7E5A26"]].forEach((g,i)=>{const X=36+(i%2)*((W-84)/2+12),Y=1510+Math.floor(i/2)*230;x.fillStyle=grad(x,X,Y,(W-84)/2,210,g[0],g[1]);rr(x,X,Y,(W-84)/2,210,6);x.fill()});
-  x.fillStyle="#F4EFE6";x.font=`400 52px ${SER}`;x.fillText("Your",36,2090);x.fillStyle="#D8B46A";x.font=`italic 400 52px ${SER}`;x.fillText("Business",146,2090)}
+  x.fillStyle=CR;x.fillRect(0,0,W,c.height);
+  const hg=x.createRadialGradient(W/2,420,10,W/2,420,260);hg.addColorStop(0,"rgba(216,180,106,.3)");hg.addColorStop(1,"rgba(216,180,106,0)");x.fillStyle=hg;x.fillRect(0,0,W,800);
+  x.fillStyle=INK;x.font=`400 24px ${SER}`;x.fillText("Sterling",28,104);x.fillStyle=GD;x.font=`italic 400 24px ${SER}`;x.fillText("Sites",122,104);
+  goldBtn(x,268,78,134,36,"FREE PREVIEW",10);
+  eyebrow(x,"WEB DESIGN STUDIO",0,196,10,true,W);
+  x.fillStyle=INK;x.font=`400 50px ${SER}`;cText(x,"Websites with a",W,264);
+  x.font=`italic 400 50px ${SER}`;const w1=x.measureText("sterling ").width;x.font=`400 50px ${SER}`;const w2=x.measureText("finish.").width;const sx=(W-w1-w2)/2;
+  x.font=`italic 400 50px ${SER}`;x.fillStyle=GD;x.fillText("sterling",sx,322);x.font=`400 50px ${SER}`;x.fillStyle=INK;x.fillText("finish.",sx+w1,322);
+  x.fillStyle=MUT;x.font=`400 15px ${SAN}`;["Luxurious 3D websites and apps,","AI that talks to your customers,","and social media marketing."].forEach((l,i)=>cText(x,l,W,376+i*24));
+  goldBtn(x,60,462,310,52,"GET A FREE PREVIEW  →",12);
+  // stats
+  [["0","TEMPLATES"],["<24h","PREVIEW"],["8","SERVICES"],["1:1","FOUNDERS"]].forEach(([n,l],i)=>{const X=28+(i%2)*192,Y=560+Math.floor(i/2)*142;
+    x.fillStyle="#FCF8F0";rr(x,X,Y,182,130,14);x.fill();x.strokeStyle="rgba(168,130,63,.35)";x.lineWidth=1.5;rr(x,X,Y,182,130,14);x.stroke();
+    x.fillStyle=GD;x.font=`500 40px ${SER}`;x.fillText(n,X+18,Y+58);x.font=`600 10px ${SAN}`;x.fillText(l,X+18,Y+108)});
+  // services
+  eyebrow(x,"SERVICES",74,880,10,false);
+  x.fillStyle=INK;x.font=`400 36px ${SER}`;x.fillText("Everything your",28,930);x.fillText("business",28,974);x.fillStyle=GD;x.font=`italic 400 36px ${SER}`;x.fillText("needs.",186,974);
+  ["Custom website design","3D & motion","Talking websites","Business apps","Enquiries & contact","Google-ready","Social media","Hosting & care"].forEach((t,i)=>{const Y=1010+i*62;x.fillStyle="rgba(168,130,63,.25)";x.fillRect(28,Y,374,1.5);
+    x.fillStyle=GD;x.font=`italic 400 16px ${SER}`;x.fillText(["I.","II.","III.","IV.","V.","VI.","VII.","VIII."][i],28,Y+38);x.fillStyle=INK;x.font=`400 21px ${SER}`;x.fillText(t,84,Y+39)});
+  // zero risk
+  x.fillStyle=CR2;x.fillRect(0,1540,W,380);
+  eyebrow(x,"ZERO RISK",74,1600,10,false);
+  x.fillStyle=INK;x.font=`400 36px ${SER}`;x.fillText("Your website,",28,1650);x.fillStyle=GD;x.font=`italic 400 36px ${SER}`;x.fillText("before",28,1696);x.fillStyle=INK;x.font=`400 36px ${SER}`;x.fillText("you commit.",140,1696);
+  ["A real, working website","Ready in under 24 hours","Love it? It goes live","Not for you? Walk away"].forEach((t,i)=>{const Y=1748+i*38;x.fillStyle=GD;x.font=`italic 500 14px ${SER}`;x.fillText("0"+(i+1),28,Y);x.fillStyle=INK;x.font=`500 17px ${SER}`;x.fillText(t,64,Y)});
+  // contact
+  x.fillStyle=INK;x.font=`400 38px ${SER}`;x.fillText("Let's build",28,1990);x.fillStyle=GD;x.font=`italic 400 38px ${SER}`;x.fillText("yours.",224,1990);
+  x.fillStyle=GD;x.font=`500 14px ${SAN}`;x.fillText("sterlingsitessupport@gmail.com",28,2030);x.fillText("+353 83 418 7078",28,2056);
+  goldBtn(x,28,2080,374,48,"SEND MY REQUEST  →",12)}
 const dLong=document.createElement("canvas");dLong.width=1024;dLong.height=2400;
 const pLong=document.createElement("canvas");pLong.width=430;pLong.height=2160;
 const dScr=document.createElement("canvas");dScr.width=1024;dScr.height=640;
@@ -780,10 +810,10 @@ const clock=new T3.Clock();let introT=-1;const ease=t=>1-Math.pow(1-clamp(t),3),
   const px=pScr.getContext("2d");px.fillStyle="#000";px.fillRect(0,0,430,900);px.save();rr(px,0,0,430,900,52);px.clip();
   px.drawImage(pLong,0,((1-Math.cos(t*.22+1))/2)*(pLong.height-pScr.height),430,900,0,0,430,900);px.restore();
   px.fillStyle="#000";rr(px,158,18,114,34,17);px.fill();px.fillStyle="#0d1622";px.beginPath();px.arc(252,35,6,0,7);px.fill();
-  px.fillStyle="#F4EFE6";px.font="600 20px -apple-system,Arial";px.fillText("9:41",46,44);
+  px.fillStyle="#14110D";px.font="600 20px -apple-system,Arial";px.fillText("9:41",46,44);
   px.fillRect(330,30,4,10);px.fillRect(336,27,4,13);px.fillRect(342,24,4,16);px.fillRect(348,21,4,19);
-  px.strokeStyle="#F4EFE6";px.lineWidth=2;rr(px,360,23,32,16,4);px.stroke();px.fillRect(363,26,22,10);px.fillRect(393,28,3,6);
-  px.fillStyle="rgba(244,239,230,.7)";rr(px,145,880,140,6,3);px.fill();pTex.needsUpdate=true;
+  px.strokeStyle="#14110D";px.lineWidth=2;rr(px,360,23,32,16,4);px.stroke();px.fillRect(363,26,22,10);px.fillRect(393,28,3,6);
+  px.fillStyle="rgba(20,17,13,.7)";rr(px,145,880,140,6,3);px.fill();pTex.needsUpdate=true;
   // whole rig: rises in, turns with the mouse, drifts with scroll
   rig.position.set(sx*.25,M.y+(1-kIn)*-1.2+Math.sin(t*.6)*.05+p*1.6,0);rig.scale.setScalar(M.s*(.85+.15*kIn));
   rig.rotation.set(.08+sy*.12-p*.25,-.32+sx*.45+(1-kIn)*.6+p*.5,0);
