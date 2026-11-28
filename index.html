@@ -112,8 +112,21 @@ header .btn{justify-self:end;padding:14px 22px;font-size:11px}
 
 /* MANIFESTO */
 .mani{position:relative;height:230vh;background:var(--black)}
-.mani .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 8vw}
-.mani p.big{font-family:var(--serif);font-weight:400;font-size:clamp(29px,3.7vw,67px);line-height:1.12;letter-spacing:-.01em;max-width:1300px}
+.mani .pin{position:sticky;top:0;height:100svh;display:flex;flex-direction:column;justify-content:center;padding:0 6vw;overflow:hidden;background:radial-gradient(40% 50% at 78% 45%,rgba(216,180,106,.18),transparent 70%)}
+.mgrid{display:grid;grid-template-columns:1.25fr 1fr;gap:5vw;align-items:center}
+.deck{position:relative;height:min(62vh,520px);perspective:1400px}
+.dk{position:absolute;left:50%;top:50%;width:min(16vw,250px);height:min(28vh,250px);margin:calc(min(28vh,250px)*-.5) 0 0 calc(min(16vw,250px)*-.5);padding:22px 22px;border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;
+  background:linear-gradient(160deg,#FFFFFF,#F3EBDD);border:1px solid rgba(168,130,63,.35);box-shadow:0 40px 80px -30px rgba(90,60,20,.35),inset 0 1px 0 #fff;transform-style:preserve-3d;will-change:transform}
+.dk::before{content:"";position:absolute;inset:10px;border-radius:15px;border:1px solid rgba(168,130,63,.18);pointer-events:none}
+.dk b{font-family:var(--serif);font-weight:500;font-size:clamp(46px,4.2vw,76px);line-height:.9;background:var(--goldtx);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:auto}
+.dk b i{font-style:italic;font-size:.6em}
+.dk span{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-d)}
+.dk p{margin-top:8px;font-size:13px;line-height:1.5;color:var(--mut)}
+.mq2{position:absolute;left:0;right:0;bottom:5vh;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}
+.mq2 div{display:flex;width:max-content;gap:34px;align-items:center;animation:mq 38s linear infinite}
+.mq2 span{font-family:var(--serif);font-style:italic;font-size:clamp(22px,2.2vw,34px);color:var(--txt);white-space:nowrap}
+.mq2 i{font-style:normal;color:var(--gold);font-size:14px}
+.mani p.big{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.9vw,52px);line-height:1.12;letter-spacing:-.01em;max-width:1300px}
 .mani p.big .w{color:rgba(20,17,13,.12);transition:color .5s}
 .mani p.big .w.on{color:var(--txt)}
 .mani p.big .w.g.on{color:var(--gold-d)}
@@ -129,12 +142,15 @@ header .btn{justify-self:end;padding:14px 22px;font-size:11px}
 .gal .pin::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(244,238,227,.96) 0%,rgba(244,238,227,.75) 28%,transparent 52%)}
 .gal .ov{position:absolute;left:4vw;top:0;bottom:0;width:34vw;display:flex;flex-direction:column;justify-content:center;z-index:2}
 .gal .ov h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,3.96vw,72px);line-height:.95;letter-spacing:-.015em;margin:26px 0 0}
-.gal .svc{position:relative;margin-top:56px;min-height:260px}
+.gal .svc{position:relative;margin-top:44px;min-height:340px}
 .gal .s{position:absolute;inset:0;opacity:0;transform:translateY(30px);transition:opacity .8s var(--ease),transform 1s var(--ease);pointer-events:none}
 .gal .s.on{opacity:1;transform:none}
 .gal .s .n{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--gold-d)}
 .gal .s h3{font-family:var(--serif);font-weight:400;font-size:clamp(29px,2.58vw,45px);line-height:1;margin-top:10px}
-.gal .s p{margin-top:18px;font-size:15.5px;line-height:1.75;color:var(--mut);max-width:400px}
+.gal .s p{margin-top:18px;font-size:15.5px;line-height:1.7;color:var(--mut);max-width:420px}
+.gal .s ul{list-style:none;margin-top:20px;display:grid;gap:10px;max-width:420px}
+.gal .s li{position:relative;padding-left:26px;font-size:14px;font-weight:500;color:var(--txt)}
+.gal .s li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid var(--gold-d);border-bottom:2px solid var(--gold-d);transform:rotate(-45deg)}
 .gal .prog{position:absolute;left:4vw;bottom:6vh;z-index:2;display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.3em;color:var(--dim)}
 .gal .prog i{display:block;width:26px;height:1px;background:rgba(20,17,13,.18);transition:width .5s var(--ease),background .5s}
 .gal .prog i.on{width:60px;background:var(--gold)}
@@ -156,26 +172,35 @@ header .btn{justify-self:end;padding:14px 22px;font-size:11px}
 .proc .pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--tan-d),var(--gold))}
 
 /* PROMISE (3D coin) */
-.prom{position:relative;padding:170px 4vw;color:#F4EFE6;background:radial-gradient(40% 50% at 70% 50%,rgba(216,180,106,.18),transparent 70%),var(--noir);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;overflow:hidden}
+.prom{position:relative;padding:150px 4vw;color:var(--txt);background:radial-gradient(42% 55% at 72% 50%,rgba(216,180,106,.28),transparent 70%),linear-gradient(180deg,var(--black),#F6EFE2);display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;overflow:hidden}
 .prom h2{font-family:var(--serif);font-weight:400;font-size:clamp(46px,5.5vw,101px);line-height:.92;letter-spacing:-.015em;margin-top:26px}
-.prom p{margin-top:28px;max-width:440px;font-size:16px;line-height:1.8;color:rgba(244,239,230,.64)}
-.prom .eyebrow{color:var(--tan)}
-.prom .gold{background:linear-gradient(100deg,#F6E7BE 0%,#D8B46A 38%,#A8823F 62%,#EBD39C 100%);-webkit-background-clip:text;background-clip:text}
+.prom p{margin-top:24px;max-width:480px;font-size:16px;line-height:1.8;color:var(--mut)}
+.steps{list-style:none;margin-top:34px;display:grid;gap:4px;max-width:520px}
+.steps li{display:flex;gap:22px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps b{font-family:var(--serif);font-style:italic;font-weight:500;font-size:22px;color:var(--gold-d);min-width:34px}
+.steps strong{display:block;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.2}
+.steps span{display:block;margin-top:4px;font-size:14px;color:var(--mut)}
 .prom .btn{margin-top:38px}
 .cstage{height:min(70vh,560px);display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:1200px}
+.cstage::before{content:"";position:absolute;width:min(40vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,226,150,.55),rgba(255,226,150,0));filter:blur(20px);pointer-events:none}
+.cstage{position:relative}
 .coin{--c:min(36vw,360px);width:var(--c);height:var(--c);position:relative;transform-style:preserve-3d;will-change:transform}
-.coin .e{position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,#6E4F20,#C79A4E 30%,#F0D79C 50%,#B98C42 70%,#5E4219)}
-.coin .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 34% 28%,#FFF3D2 0%,#EED49A 18%,#CFA45A 46%,#9A7333 72%,#6A4C1E 100%);box-shadow:inset 0 0 0 calc(var(--c)*.035) rgba(110,80,30,.55),inset 0 0 0 calc(var(--c)*.045) rgba(255,240,200,.35),inset 0 -20px 50px rgba(60,40,10,.45)}
+.coin .e{position:absolute;inset:0;border-radius:50%;background:linear-gradient(90deg,#7A5822,#E2BC6E 22%,#FFF0C4 40%,#F2D38E 50%,#C99A4A 68%,#FFE7A8 84%,#6E4F20)}
+.coin .face{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:radial-gradient(circle at 32% 26%,#FFFFFF 0%,#FFF2CC 10%,#F6DA98 26%,#E2B562 46%,#B98A3C 70%,#8A6526 100%);box-shadow:inset 0 0 0 calc(var(--c)*.035) rgba(150,105,35,.6),inset 0 0 0 calc(var(--c)*.045) rgba(255,248,220,.75),inset 0 -24px 50px rgba(110,70,15,.4),inset 0 18px 40px rgba(255,255,255,.45)}
 .coin .face::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(90,64,24,.55);box-shadow:0 0 0 1px rgba(255,236,190,.35)}
-.coin .face::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 58%);mix-blend-mode:soft-light}
+.coin .face::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent calc(var(--sh,40%) - 16%),rgba(255,255,255,.9) var(--sh,40%),transparent calc(var(--sh,40%) + 16%));mix-blend-mode:screen;opacity:.75}
+.coin .glint{position:absolute;width:calc(var(--c)*.16);height:calc(var(--c)*.16);left:22%;top:16%;background:radial-gradient(closest-side,#fff,rgba(255,255,255,0));pointer-events:none;transform:translateZ(calc(var(--c)*.06));opacity:var(--gl,0)}
+.coin .glint::before,.coin .glint::after{content:"";position:absolute;left:50%;top:50%;width:260%;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);transform:translate(-50%,-50%)}
+.coin .glint::after{transform:translate(-50%,-50%) rotate(90deg)}
 .coin .fr{transform:translateZ(calc(var(--c)*.045))}
 .coin .bk{transform:rotateY(180deg) translateZ(calc(var(--c)*.045))}
-.coin .val{position:relative;z-index:1;text-align:center;color:#5A3F14;text-shadow:0 1px 0 rgba(255,240,205,.7),0 -1px 0 rgba(60,40,10,.4)}
+.coin .val{position:relative;z-index:1;text-align:center;color:#6B4A16;text-shadow:0 1px 0 rgba(255,240,205,.7),0 -1px 0 rgba(60,40,10,.4)}
 .coin .val b{display:block;font-family:var(--serif);font-weight:500;font-size:calc(var(--c)*.36);line-height:.9}
 .coin .val b.fw{font-size:calc(var(--c)*.27);font-style:italic;font-weight:400}
 .coin .val small{display:block;font-size:calc(var(--c)*.034);font-weight:600;letter-spacing:.4em;text-transform:uppercase;margin-top:6px}
 .coin .val i{display:block;font-family:var(--serif);font-size:calc(var(--c)*.12);line-height:1}
-.cshadow{width:min(26vw,280px);height:30px;margin-top:40px;background:radial-gradient(closest-side,rgba(0,0,0,.85),transparent);filter:blur(6px)}
+.cshadow{width:min(26vw,280px);height:30px;margin-top:40px;background:radial-gradient(closest-side,rgba(110,75,25,.45),transparent);filter:blur(8px)}
 
 /* FAQ */
 .faq{padding:160px 4vw;background:var(--coal);display:grid;grid-template-columns:.8fr 1.2fr;gap:6vw}
@@ -222,8 +247,8 @@ header .btn{justify-self:end;padding:14px 22px;font-size:11px}
 .sent p{margin-top:14px;color:var(--mut);line-height:1.7}
 
 footer{background:var(--noir);color:#F4EFE6;padding:100px 4vw 34px;overflow:hidden}
-footer .big{font-family:var(--sans);font-weight:500;font-size:clamp(46px,11.5vw,220px);line-height:.9;letter-spacing:-.04em;white-space:nowrap;text-align:center}
-footer .big .it{font-style:normal}
+footer .big{font-family:var(--serif);font-weight:400;font-size:clamp(50px,12.5vw,240px);line-height:1;letter-spacing:-.02em;white-space:nowrap;text-align:center;padding-bottom:.08em}
+footer .big .it{font-style:italic}
 footer .big .gold{background:linear-gradient(100deg,#F6E7BE 0%,#D8B46A 38%,#A8823F 62%,#EBD39C 100%);-webkit-background-clip:text;background-clip:text}
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:60px;padding-top:26px;border-top:1px solid rgba(216,180,106,.14);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(244,239,230,.45)}
 footer .row a{text-decoration:none;transition:color .4s}
@@ -241,13 +266,21 @@ footer .row nav{display:flex;gap:28px}
   .hero .hb{grid-template-columns:1fr;gap:22px}
   .hero .hb .mid{display:none}
   .hero .hb .acts{justify-self:start}
-  .mani .pin{padding:0 6vw}
-  .mani .sig{gap:30px}
-  .mani .sig b{font-size:40px}
+  .mani{height:auto}
+  .mani .pin{position:relative;height:auto;padding:110px 6vw 120px}
+  .mgrid{grid-template-columns:1fr;gap:40px}
+  .deck{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;perspective:none}
+  .dk{position:relative;left:auto;top:auto;width:auto;margin:0;aspect-ratio:auto;min-height:190px;padding:22px 18px;transform:none!important}
+  .dk b{font-size:48px;margin-bottom:18px}
+  .dk p{font-size:13px}
+  .mq2{bottom:28px}
   .gal .ov{left:6vw;right:6vw;width:auto;top:auto;bottom:9vh;justify-content:flex-end}
   .gal .ov h2,.gal .ov .eyebrow{display:none}
-  .gal .svc{margin-top:0;min-height:200px}
-  .gal .s p{font-size:14px}
+  .gal .svc{margin-top:0;min-height:250px}
+  .gal .s p{font-size:13.5px;margin-top:10px}
+  .gal .s ul{margin-top:12px;gap:6px}
+  .gal .s li{font-size:12.5px}
+  .gal .s h3{font-size:30px}
   .gal .prog{left:6vw;bottom:4vh;gap:8px}
   .gal .prog span{white-space:nowrap}
   .gal .prog i{width:14px}
@@ -307,9 +340,19 @@ footer .row nav{display:flex;gap:28px}
   <!-- MANIFESTO -->
   <section class="mani" id="about">
     <div class="pin">
-      <span class="eyebrow">The studio</span>
-      <p class="big" id="mani">Your business deserves a website as good as the work you do. Every site we craft is designed from scratch, shaped around your brand, and brought to life with motion and 3D, so the people who find you remember you.</p>
-      <div class="sig"><div><b>0</b>Templates used</div><div><b>&lt;24h</b>To your free preview</div><div><b>1:1</b>Straight to the founders</div></div>
+      <div class="mgrid">
+        <div class="mtxt">
+          <span class="eyebrow">The studio</span>
+          <p class="big" id="mani">Your business deserves a website as good as the work you do. Every site we craft is designed from scratch, shaped around your brand, and brought to life with motion and 3D, so the people who find you remember you.</p>
+        </div>
+        <div class="deck" id="deck">
+          <div class="dk"><b>0</b><span>Templates</span><p>Every page is designed for your business alone.</p></div>
+          <div class="dk"><b>&lt;24<i>h</i></b><span>Free preview</span><p>A real, working site in your hands within a day.</p></div>
+          <div class="dk"><b>7</b><span>Services, one team</span><p>Design, 3D, AI calls, Google, social and care.</p></div>
+          <div class="dk"><b>1<i>:</i>1</b><span>With the founders</span><p>You talk to the people building your site.</p></div>
+        </div>
+      </div>
+      <div class="mq2" aria-hidden="true"><div><span>Bespoke design</span><i>✦</i><span>3D &amp; motion</span><i>✦</i><span>Talking websites</span><i>✦</i><span>Google-ready</span><i>✦</i><span>Social media</span><i>✦</i><span>Hosting &amp; care</span><i>✦</i><span>Bespoke design</span><i>✦</i><span>3D &amp; motion</span><i>✦</i><span>Talking websites</span><i>✦</i><span>Google-ready</span><i>✦</i><span>Social media</span><i>✦</i><span>Hosting &amp; care</span><i>✦</i></div></div>
     </div>
   </section>
 
@@ -321,13 +364,13 @@ footer .row nav{display:flex;gap:28px}
         <span class="eyebrow">Services</span>
         <h2>Everything your site <span class="it gold">needs.</span></h2>
         <div class="svc" id="svc">
-          <div class="s on"><span class="n">I.</span><h3>Custom website design</h3><p>Built from scratch around your brand. Your colours, your photos, your voice, never a template with your logo dropped in.</p></div>
-          <div class="s"><span class="n">II.</span><h3>3D &amp; motion</h3><p>Scroll stories, 3D objects and smooth animation that make people stop, look and remember you.</p></div>
-          <div class="s"><span class="n">III.</span><h3>Talking websites</h3><p>Your customers tap &ldquo;Talk to us&rdquo; and have a real voice call with an AI assistant trained on your business. It answers questions and takes enquiries, day or night.</p></div>
-          <div class="s"><span class="n">IV.</span><h3>Enquiries &amp; contact</h3><p>Contact forms, click-to-call and message buttons, so customers can reach you in seconds and every enquiry lands straight in your inbox.</p></div>
-          <div class="s"><span class="n">V.</span><h3>Google-ready</h3><p>Set up to show up when people search for what you do, including your Google Business Profile.</p></div>
-          <div class="s"><span class="n">VI.</span><h3>Social media marketing</h3><p>We plan, design and post content for your Instagram, TikTok and Facebook, so your brand stays seen and sends people to your website.</p></div>
-          <div class="s"><span class="n">VII.</span><h3>Hosting &amp; care</h3><p>Fast, secure hosting, every version backed up, and changes or fixes whenever you need them. You run your business, we look after the site.</p></div>
+          <div class="s on"><span class="n">I.</span><h3>Custom website design</h3><p>A website that looks like nobody else&rsquo;s, so customers trust you the moment they land.</p><ul><li>Designed from scratch, never a template</li><li>Built mobile-first and fast to load</li><li>Your photos, colours and tone of voice</li></ul></div>
+          <div class="s"><span class="n">II.</span><h3>3D &amp; motion</h3><p>Movement that makes people stop scrolling, stay longer and remember your name.</p><ul><li>Scroll-driven animations and transitions</li><li>Interactive 3D scenes of your work</li><li>Smooth on every phone and laptop</li></ul></div>
+          <div class="s"><span class="n">III.</span><h3>Talking websites</h3><p>Your customers tap &ldquo;Talk to us&rdquo; and have a real voice call with an AI assistant trained on your business. It answers questions and takes enquiries, day or night.</p><ul><li>Real voice calls with an AI assistant</li><li>Answers questions about your business</li><li>Takes enquiries 24/7, even when you&rsquo;re busy</li></ul></div>
+          <div class="s"><span class="n">IV.</span><h3>Enquiries &amp; contact</h3><p>Turn visitors into calls and messages, so no interested customer slips away.</p><ul><li>Contact forms straight to your inbox</li><li>One-tap call and message buttons</li><li>Instant alerts for every new enquiry</li></ul></div>
+          <div class="s"><span class="n">V.</span><h3>Google-ready</h3><p>Show up when people nearby search for exactly what you do.</p><ul><li>Google Business Profile set up for you</li><li>Search-friendly pages and titles</li><li>Fast, mobile pages Google rewards</li></ul></div>
+          <div class="s"><span class="n">VI.</span><h3>Social media marketing</h3><p>Stay visible every week without spending your evenings on content.</p><ul><li>Posts, reels and stories made for you</li><li>Planned and scheduled in advance</li><li>Designed to match your website</li></ul></div>
+          <div class="s"><span class="n">VII.</span><h3>Hosting &amp; care</h3><p>Fast, secure hosting, every version backed up, and changes or fixes whenever you need them. You run your business, we look after the site.</p><ul><li>Fast, secure hosting with HTTPS</li><li>Every version backed up</li><li>Changes and fixes when you need them</li></ul></div>
         </div>
       </div>
       <div class="prog" id="gprog"><span id="gnum">01 / 07</span><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -354,14 +397,21 @@ footer .row nav{display:flex;gap:28px}
   <!-- PROMISE -->
   <section class="prom" id="promise">
     <div class="rv">
-      <span class="eyebrow fade">Our promise</span>
-      <h2><span class="ln"><span>See it before</span></span><span class="ln" style="--d:1"><span>you <span class="it gold">decide.</span></span></span></h2>
-      <p class="fade" style="--d:2">We build a free, working preview of your website first, usually in under 24 hours. If you love it, we make it yours. If not, no hard feelings.</p>
-      <a href="#contact" class="btn fade" style="--d:3" data-mag>Claim your preview <span class="ar">→</span></a>
+      <span class="eyebrow fade">Zero risk, all reward</span>
+      <h2><span class="ln"><span>Your website,</span></span><span class="ln" style="--d:1"><span><span class="it gold">before</span> you commit.</span></span></h2>
+      <p class="fade" style="--d:2">Most studios ask you to sign first and hope for the best. We do it the other way round: you see your finished website first, then decide.</p>
+      <ol class="steps fade" style="--d:3">
+        <li><b>01</b><div><strong>A real, working website</strong><span>Built for your business, not a mock-up or a template.</span></div></li>
+        <li><b>02</b><div><strong>Ready in under 24 hours</strong><span>Click through it on your own phone and laptop.</span></div></li>
+        <li><b>03</b><div><strong>Love it? It goes live</strong><span>On your own domain, with everything set up for you.</span></div></li>
+        <li><b>04</b><div><strong>Not for you? Walk away</strong><span>No contracts, no strings, no awkward calls.</span></div></li>
+      </ol>
+      <a href="#contact" class="btn fade" style="--d:4" data-mag>Claim your free preview <span class="ar">→</span></a>
     </div>
     <div class="cstage" id="cstage">
       <div class="coin" id="coin">
         <div class="face fr"><div class="val"><small>Your preview</small><b class="fw">Free</b><small>Sterling Sites</small></div></div>
+        <div class="glint"></div>
         <div class="face bk"><div class="val"><i>Sterling</i><i>Sites</i><small style="margin-top:14px">Est. 2026</small></div></div>
       </div>
       <div class="cshadow"></div>
@@ -472,11 +522,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".rv").forEach(el=>io.observe(el));
 
 /* scroll engine */
-const hdr=$("hdr"),track=$("track"),cards=[...track.children];let lastY=0;
+const hdr=$("hdr"),track=$("track"),cards=[...track.children],dks=[...document.querySelectorAll(".dk")];let lastY=0;
+const DK=[[-1,-1,-14,-3],[1,-1,6,2],[-1,1,-5,2],[1,1,12,-2]];
 function onScroll(){
   const y=scrollY;hdr.classList.toggle("solid",y>40);hdr.classList.toggle("hide",y>lastY&&y>innerHeight);lastY=y;
   window.HERO_P=clamp(y/innerHeight);
-  const mp=secP($("about"));const lit=Math.floor(clamp(mp*1.25)*mWords.length);mWords.forEach((w,i)=>w.classList.toggle("on",i<lit));
+  const mp=isMob?clamp(1-($("about").getBoundingClientRect().top+innerHeight*.2)/innerHeight*1.4+.6):secP($("about"));const lit=Math.floor(clamp(mp*1.25)*mWords.length);mWords.forEach((w,i)=>w.classList.toggle("on",i<lit));
+  if(!isMob){const u=clamp((mp-.05)/.7),e=1-Math.pow(1-u,3),W=dks[0].offsetWidth,H2=dks[0].offsetHeight;dks.forEach((d,i)=>{const k=DK[i];d.style.transform=`translate(${k[0]*(W/2+10)*e+(1-e)*i*6}px,${k[1]*(H2/2+10)*e+(1-e)*i*-6}px) rotateZ(${k[2]*(1-e)+k[3]*e*.3}deg) rotateY(${(1-e)*-25+(mx0-.5)*10}deg) rotateX(${(1-e)*12}deg) translateZ(${(3-i)*(1-e)*-30}px)`;d.style.zIndex=10-i})}
   const gp=secP($("services"));window.GAL_P=gp;const a=Math.min(6,Math.round(gp*6));
   if(a!==gAct){gAct=a;svcs.forEach((s,k)=>s.classList.toggle("on",k===a));gticks.forEach((t,k)=>t.classList.toggle("on",k===a));$("gnum").textContent="0"+(a+1)+" / 07"}
   if(!isMob){const pp=secP($("process"));const max=track.scrollWidth-innerWidth;track.style.transform=`translateX(${-pp*max}px)`;$("pbar").style.width=(pp*100)+"%";
@@ -484,6 +536,7 @@ function onScroll(){
   let sec="";for(const id of ["faq","process","services","about"]){if($(id).getBoundingClientRect().top<innerHeight*.45){sec="#"+id;break}}
   document.querySelectorAll("nav.menu a").forEach(l=>l.classList.toggle("on",l.getAttribute("href")===sec));
 }
+let mx0=.5;addEventListener("pointermove",e=>{mx0=e.clientX/innerWidth;});
 addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);onScroll();
 
 /* 3D coin: slow spin, scroll adds a full turn, mouse tilts it */
@@ -494,7 +547,10 @@ addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onS
   addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
   (function loop(t){requestAnimationFrame(loop);if(!vis)return;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;
     const r=st.getBoundingClientRect(),sp=clamp(1-(r.top+r.height/2)/innerHeight,-1,2);
-    coin.style.transform=`translateY(${Math.sin(t/1100)*12}px) rotateX(${10-sy*20}deg) rotateY(${t*.02+sp*360+sx*40}deg)`})(0);
+    const ry=t*.02+sp*360+sx*40,a=((ry%360)+360)%360,f=Math.cos(a*Math.PI/180);
+    coin.style.transform=`translateY(${Math.sin(t/1100)*12}px) rotateX(${10-sy*20}deg) rotateY(${ry}deg)`;
+    coin.style.setProperty("--sh",(50+Math.sin(a*Math.PI/180)*70)+"%");
+    coin.style.setProperty("--gl",Math.max(0,(Math.abs(f)-.82)/.18).toFixed(2))})(0);
 })();
 
 /* contact form */
@@ -610,22 +666,65 @@ function slab(w,h,r,depth,bev){const s=new T3.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r
 /* ---- laptop ---- */
 const laptop=new T3.Group();
 const base=new T3.Mesh(slab(3.4,2.3,.14,.06,.022),champagne);base.rotation.x=-Math.PI/2;laptop.add(base);
-const kb=new T3.Mesh(new T3.PlaneGeometry(2.9,1.05),keys);kb.rotation.x=-Math.PI/2;kb.position.set(0,.056,-.38);laptop.add(kb);
-const tp=new T3.Mesh(new T3.PlaneGeometry(1,.6),new T3.MeshPhysicalMaterial({color:0xcfb184,metalness:.85,roughness:.45}));tp.rotation.x=-Math.PI/2;tp.position.set(0,.057,.6);laptop.add(tp);
+/* keyboard deck texture: real key layout, speaker grilles either side, trackpad outline */
+const deckC=document.createElement("canvas");deckC.width=2048;deckC.height=1386;(function(){const x=deckC.getContext("2d"),W=2048,H=1386;
+  x.clearRect(0,0,W,H);
+  // keyboard well
+  x.fillStyle="rgba(40,30,18,.55)";rr(x,214,70,1620,700,26);x.fill();
+  const rows=[[14,.62],[14,1],[14,1],[13,1],[12,1],[1,1]];let y=96;
+  const key=(X,Y,w,h,label)=>{const g=x.createLinearGradient(X,Y,X,Y+h);g.addColorStop(0,"#262019");g.addColorStop(1,"#120E0A");x.fillStyle=g;rr(x,X,Y,w,h,12);x.fill();
+    x.strokeStyle="rgba(255,240,210,.10)";x.lineWidth=2;rr(x,X+1,Y+1,w-2,h-2,11);x.stroke();
+    if(label){x.fillStyle="rgba(244,239,230,.55)";x.font="500 22px Arial";x.fillText(label,X+14,Y+32)}};
+  const labels=["esc","","","","","","","","","","","","",""];
+  const KW=104,G=12;
+  // function row
+  for(let i=0;i<14;i++)key(236+i*(KW+G)-(i>0?0:0),y,KW,58,i===0?"esc":"");y+=58+G;
+  // number + letter rows with varying first/last widths
+  const spec=[[1,12,1.6],[1.5,12,1.1],[1.8,11,1.75],[2.35,10,2.35]];
+  spec.forEach(([a,n,b])=>{let X=236;key(X,y,KW*a+G*(a-1),100);X+=KW*a+G*a;for(let i=0;i<n;i++){key(X,y,KW,100);X+=KW+G}key(X,y,1812-X,100);y+=100+G});
+  // bottom row with space bar + arrows
+  let X=236;[1,1,1.25,1.25].forEach(w=>{key(X,y,KW*w,100);X+=KW*w+G});key(X,y,KW*5.6,100);X+=KW*5.6+G;[1.25,1].forEach(w=>{key(X,y,KW*w,100);X+=KW*w+G});
+  key(X,y+52,KW,48);key(X+KW+G,y,KW,48);key(X+KW+G,y+52,KW,48);key(X+2*(KW+G),y+52,Math.min(KW,1812-(X+2*(KW+G))),48);
+  // speaker grilles
+  x.fillStyle="rgba(50,36,20,.55)";for(let gx=0;gx<6;gx++)for(let gy=0;gy<40;gy++){x.beginPath();x.arc(80+gx*18,100+gy*17,4,0,7);x.fill();x.beginPath();x.arc(W-170+gx*18,100+gy*17,4,0,7);x.fill()}
+  // trackpad
+  const tg=x.createLinearGradient(0,860,0,1260);tg.addColorStop(0,"rgba(255,248,230,.22)");tg.addColorStop(1,"rgba(120,90,50,.18)");x.fillStyle=tg;rr(x,694,850,660,410,28);x.fill();
+  x.strokeStyle="rgba(110,80,40,.5)";x.lineWidth=3;rr(x,694,850,660,410,28);x.stroke();
+  // front thumb notch
+  x.fillStyle="rgba(80,58,30,.45)";x.beginPath();x.ellipse(W/2,H-6,120,22,0,Math.PI,0);x.fill()})();
+const deckT=new T3.CanvasTexture(deckC);if("colorSpace" in deckT)deckT.colorSpace=T3.SRGBColorSpace;else deckT.encoding=T3.sRGBEncoding;deckT.anisotropy=R.capabilities.getMaxAnisotropy();
+const kb=new T3.Mesh(new T3.PlaneGeometry(3.3,2.23),new T3.MeshStandardMaterial({map:deckT,transparent:true,metalness:.35,roughness:.55}));kb.rotation.x=-Math.PI/2;kb.position.set(0,.0565,0);laptop.add(kb);
+/* rubber feet + dark bottom seam */
+[[-1.45,-.95],[1.45,-.95],[-1.45,.95],[1.45,.95]].forEach(([fx,fz])=>{const f=new T3.Mesh(new T3.CylinderGeometry(.09,.09,.02,24),black);f.position.set(fx,-.04,fz);laptop.add(f)});
+const seam=new T3.Mesh(slab(3.36,2.26,.13,.006,.002),new T3.MeshStandardMaterial({color:0x2a2116,roughness:.8}));seam.rotation.x=-Math.PI/2;seam.position.y=-.028;laptop.add(seam);
 const lipF=new T3.Mesh(new T3.BoxGeometry(3.36,.012,.012),goldEdge);lipF.position.set(0,.05,1.13);laptop.add(lipF);
 const hinge=new T3.Group();hinge.position.set(0,.05,-1.12);laptop.add(hinge);
 const lid=new T3.Group();hinge.add(lid);
 const lidBody=new T3.Mesh(slab(3.4,2.2,.12,.045,.018),champagne);lidBody.position.set(0,1.1,-.02);lid.add(lidBody);
-const bezel=new T3.Mesh(new T3.PlaneGeometry(3.34,2.14),black);bezel.position.set(0,1.1,.024);lid.add(bezel);
+const bezel=new T3.Mesh(slab(3.32,2.12,.1,.002,.001),black);bezel.position.set(0,1.1,.023);lid.add(bezel);
+/* camera notch + lens */
+const notch=new T3.Mesh(slab(.42,.08,.03,.002,.001),new T3.MeshBasicMaterial({color:0x050404}));notch.position.set(0,2.115,.0285);lid.add(notch);
+const lens=new T3.Mesh(new T3.CircleGeometry(.014,20),new T3.MeshPhysicalMaterial({color:0x1a2a3a,metalness:.2,roughness:.05,clearcoat:1}));lens.position.set(0,2.12,.0295);lid.add(lens);
 const screen=new T3.Mesh(new T3.PlaneGeometry(3.12,1.95),scrMat(dTex));screen.position.set(0,1.12,.027);lid.add(screen);
 const glow=new T3.Mesh(new T3.PlaneGeometry(3.12,1.95),new T3.MeshBasicMaterial({color:0x000000,transparent:true,opacity:1,toneMapped:false}));glow.position.set(0,1.12,.028);lid.add(glow);
-laptop.add(new T3.Mesh(new T3.CylinderGeometry(.035,.035,3,24),goldEdge).translateY(.06).translateZ(-1.12).rotateZ(Math.PI/2));
+/* glass reflection over both screens */
+const glassC=document.createElement("canvas");glassC.width=512;glassC.height=512;(function(){const x=glassC.getContext("2d");const g=x.createLinearGradient(0,0,512,512);g.addColorStop(0,"rgba(255,255,255,0)");g.addColorStop(.38,"rgba(255,255,255,0)");g.addColorStop(.46,"rgba(255,255,255,.16)");g.addColorStop(.56,"rgba(255,255,255,.04)");g.addColorStop(.62,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,512,512)})();
+const glassT=new T3.CanvasTexture(glassC);const glassM=new T3.MeshBasicMaterial({map:glassT,transparent:true,depthWrite:false,toneMapped:false});
+const glass=new T3.Mesh(new T3.PlaneGeometry(3.3,2.1),glassM);glass.position.set(0,1.1,.03);lid.add(glass);
+laptop.add(new T3.Mesh(new T3.CylinderGeometry(.04,.04,2.7,32),new T3.MeshPhysicalMaterial({color:0x1d1710,metalness:.6,roughness:.35})).translateY(.06).translateZ(-1.12).rotateZ(Math.PI/2));
+[-1.38,1.38].forEach(hx=>{const c=new T3.Mesh(new T3.CylinderGeometry(.045,.045,.12,32),goldEdge);c.rotation.z=Math.PI/2;c.position.set(hx,.06,-1.12);laptop.add(c)});
 
 /* ---- phone ---- */
 const phone=new T3.Group();
 phone.add(new T3.Mesh(slab(.98,2.02,.16,.06,.025),goldEdge));
 const pFace=new T3.Mesh(slab(.9,1.94,.13,.004,.002),black);pFace.position.z=.062;phone.add(pFace);
 const pScreen=new T3.Mesh(new T3.PlaneGeometry(.84,1.76),scrMat(pTex));pScreen.position.z=.068;phone.add(pScreen);
+const pGlass=new T3.Mesh(new T3.PlaneGeometry(.88,1.9),glassM);pGlass.position.z=.071;phone.add(pGlass);
+/* side buttons: action + volume on the left, power on the right */
+const btnM=goldEdge;[[-.495,.62,.1],[-.495,.4,.2],[-.495,.14,.2],[.495,.36,.3]].forEach(([bx,by,bh])=>{const b=new T3.Mesh(new T3.BoxGeometry(.022,bh,.05),btnM);b.position.set(bx,by,0);phone.add(b)});
+/* camera bump on the back */
+const bump=new T3.Mesh(slab(.38,.38,.09,.03,.012),goldEdge);bump.position.set(-.22,.7,-.075);phone.add(bump);
+[[-.3,.78],[-.14,.62],[-.3,.62]].forEach(([cx,cy])=>{const l=new T3.Mesh(new T3.CylinderGeometry(.055,.055,.03,28),new T3.MeshPhysicalMaterial({color:0x0b0b0e,metalness:.5,roughness:.1,clearcoat:1}));l.rotation.x=Math.PI/2;l.position.set(cx,cy,-.1);phone.add(l)});
 
 /* ---- soft contact shadow ---- */
 const sc=document.createElement("canvas");sc.width=sc.height=256;const sx2=sc.getContext("2d");const sg=sx2.createRadialGradient(128,128,10,128,128,128);sg.addColorStop(0,"rgba(0,0,0,.7)");sg.addColorStop(1,"rgba(0,0,0,0)");sx2.fillStyle=sg;sx2.fillRect(0,0,256,256);
@@ -659,7 +758,11 @@ const clock=new T3.Clock();let introT=-1;const ease=t=>1-Math.pow(1-clamp(t),3),
   const dx=dScr.getContext("2d");dx.drawImage(dLong,0,sp*(dLong.height-dScr.height),1024,640,0,0,1024,640);dTex.needsUpdate=true;
   const px=pScr.getContext("2d");px.fillStyle="#000";px.fillRect(0,0,430,900);px.save();rr(px,0,0,430,900,52);px.clip();
   px.drawImage(pLong,0,((1-Math.cos(t*.22+1))/2)*(pLong.height-pScr.height),430,900,0,0,430,900);px.restore();
-  px.fillStyle="#000";rr(px,165,22,100,28,14);px.fill();pTex.needsUpdate=true;
+  px.fillStyle="#000";rr(px,160,20,110,32,16);px.fill();
+  px.fillStyle="#F4EFE6";px.font="600 20px -apple-system,Arial";px.fillText("9:41",46,44);
+  px.fillRect(330,30,4,10);px.fillRect(336,27,4,13);px.fillRect(342,24,4,16);px.fillRect(348,21,4,19);
+  px.strokeStyle="#F4EFE6";px.lineWidth=2;rr(px,360,23,32,16,4);px.stroke();px.fillRect(363,26,22,10);px.fillRect(393,28,3,6);
+  px.fillStyle="rgba(244,239,230,.7)";rr(px,145,880,140,6,3);px.fill();pTex.needsUpdate=true;
   // whole rig: rises in, turns with the mouse, drifts with scroll
   rig.position.set(sx*.25,M.y+(1-kIn)*-1.2+Math.sin(t*.6)*.05+p*1.6,0);rig.scale.setScalar(M.s*(.85+.15*kIn));
   rig.rotation.set(.08+sy*.12-p*.25,-.32+sx*.45+(1-kIn)*.6+p*.5,0);
