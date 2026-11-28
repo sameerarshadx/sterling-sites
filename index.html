@@ -809,6 +809,7 @@ const clock=new T3.Clock();let introT=-1;const ease=t=>1-Math.pow(1-clamp(t),3),
   const dx=dScr.getContext("2d");dx.drawImage(dLong,0,sp*(dLong.height-dScr.height),1024,640,0,0,1024,640);dTex.needsUpdate=true;
   const px=pScr.getContext("2d");px.fillStyle="#000";px.fillRect(0,0,430,900);px.save();rr(px,0,0,430,900,52);px.clip();
   px.drawImage(pLong,0,((1-Math.cos(t*.22+1))/2)*(pLong.height-pScr.height),430,900,0,0,430,900);px.restore();
+  px.save();rr(px,0,0,430,900,52);px.clip();px.fillStyle="rgba(245,237,223,.96)";px.fillRect(0,0,430,64);px.restore();
   px.fillStyle="#000";rr(px,158,18,114,34,17);px.fill();px.fillStyle="#0d1622";px.beginPath();px.arc(252,35,6,0,7);px.fill();
   px.fillStyle="#14110D";px.font="600 20px -apple-system,Arial";px.fillText("9:41",46,44);
   px.fillRect(330,30,4,10);px.fillRect(336,27,4,13);px.fillRect(342,24,4,16);px.fillRect(348,21,4,19);
